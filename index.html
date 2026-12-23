@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#10131a">
+  <meta name="description" content="FanBlog — пространство фанатов, историй и сообществ. Публикации живут 24 часа.">
+  <title>FanBlog — твои интересы. Твоё сообщество.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/gun/gun.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gun/sea.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gun/lib/rindexed.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <div class="layout" id="top">
+    <aside class="left-rail">
+      <a class="brand" href="#top" aria-label="FanBlog — главная"><span class="brand-symbol"><i></i><i></i><i></i></span><span>Fan<span>Blog</span></span></a>
+      <div class="rail-label">НАВИГАЦИЯ</div>
+      <nav class="nav-list" aria-label="Навигация">
+        <button class="nav-link active" data-feed="following"><span class="nav-ico">⌂</span>Моя лента</button>
+        <button class="nav-link" data-feed="explore"><span class="nav-ico">⌕</span>Открыть сообщества</button>
+      </nav>
+      <div class="rail-label topics-label">ТВОИ ИНТЕРЕСЫ</div>
+      <div class="topic-list" id="topicButtons">
+        <button class="topic-chip active" data-topic="general">#всё</button>
+        <button class="topic-chip" data-topic="gaming">#игры</button>
+        <button class="topic-chip" data-topic="music">#музыка</button>
+        <button class="topic-chip" data-topic="movies">#кино</button>
+        <button class="topic-chip" data-topic="anime">#аниме</button>
+        <button class="topic-chip" data-topic="sports">#спорт</button>
+        <button class="topic-chip" data-topic="creators">#авторы</button>
+      </div>
+      <div class="rail-bottom">
+        <div class="storage-state"><span class="storage-led"></span><span>Локальный кэш включён</span></div>
+        <button class="nav-link theme-link" id="themeSideBtn"><span class="nav-ico">◐</span>Сменить тему</button>
+        <div class="rail-foot">FANBLOG <span>•</span> COMMUNITY EDITION</div>
+      </div>
+    </aside>
+
+    <main class="main-column">
+      <header class="topbar">
+        <a class="brand mobile-brand" href="#top"><span class="brand-symbol"><i></i><i></i><i></i></span><span>Fan<span>Blog</span></span></a>
+        <div class="network-state" id="networkStatus"><span class="network-dot searching"></span><span id="networkText">Поиск узлов…</span></div>
+        <div class="top-actions"><button class="icon-btn" id="themeBtn" aria-label="Сменить тему" title="Сменить тему">◐</button><button class="login-btn" id="accountBtn">Войти</button></div>
+      </header>
+
+      <section class="page-intro">
+        <div><div class="kicker" id="feedKicker">ТВОЙ МИР ИНТЕРЕСОВ</div><h1 id="feedTitle">Моя лента</h1><p id="feedSubtitle">Публикации людей и сообществ, которые тебе интересны.</p></div>
+        <label class="topic-select"><span class="sr-only">Тема ленты</span><select id="topicSelect"><option value="general">Все темы</option><option value="gaming">Игры</option><option value="music">Музыка</option><option value="movies">Кино</option><option value="anime">Аниме</option><option value="sports">Спорт</option><option value="creators">Авторы</option></select></label>
+      </section>
+
+      <section class="welcome-card" id="welcomeCard"><div class="welcome-art"><span class="art-orbit orbit-one"></span><span class="art-orbit orbit-two"></span><span class="art-star">✳</span></div><div class="welcome-copy"><div class="kicker">WELCOME TO YOUR COMMUNITY</div><h2>Твои интересы заслуживают своей ленты.</h2><p>Делись находками, обсуждай любимое и находи людей на одной волне.</p><button class="primary-btn" id="welcomeLogin">Присоединиться <span>↗</span></button></div></section>
+
+      <section class="composer" id="composer" hidden><div class="composer-avatar" id="composerAvatar">F</div><div class="composer-content"><textarea id="postText" maxlength="500" rows="3" placeholder="Что интересного в твоём фандоме сегодня?"></textarea><div class="media-preview" id="mediaPreview" hidden><img id="mediaImage" alt="GIF"><button id="removeMedia" type="button" aria-label="Удалить GIF">×</button></div><div class="composer-bottom"><div class="composer-tools"><button class="tool-btn" id="gifBtn" type="button">▧ GIF</button><span class="char-counter" id="charCounter">0 / 500</span></div><div class="composer-publish"><span class="composer-topic">#<b id="composerTopic">general</b></span><button class="primary-btn small" id="publishBtn" disabled>Опубликовать ↗</button></div></div></div></section>
+
+      <div class="feed-switch" role="tablist"><button class="feed-switch-btn active" data-feed="following" role="tab" aria-selected="true">Моя лента</button><button class="feed-switch-btn" data-feed="explore" role="tab" aria-selected="false">Свежие публикации <span class="live-pip"></span></button></div>
+      <section class="feed" id="feedList" aria-live="polite"><div class="loading-card"><span class="loader"></span><span>Подключаем ленту…</span></div></section>
+      <div class="more-row" id="moreRow" hidden><button class="secondary-btn" id="moreBtn">Загрузить ещё 20</button><span id="feedCount"></span></div>
+      <footer class="main-footer"><span>FanBlog © 2026</span><span>Твои посты живут 24 часа</span><span>Локально + P2P</span></footer>
+    </main>
+
+    <aside class="right-rail">
+      <section class="profile-card"><div class="profile-cover"><span class="cover-glow"></span></div><div class="profile-content"><div class="profile-avatar" id="profileAvatar">F</div><div class="profile-title" id="profileName">Гость</div><div class="profile-handle" id="profileHandle">Твоё сообщество начинается здесь</div><p id="profileBio">Подпишись на интересных авторов и собирай свою ленту.</p><div class="profile-stats"><div><b id="followingCount">0</b><span>подписок</span></div><div><b>24ч</b><span>жизнь поста</span></div></div><button class="secondary-btn full" id="profileBtn">Настроить профиль</button></div></section>
+      <section class="side-card"><div class="side-card-title">ПОПУЛЯРНЫЕ ТЕМЫ</div><div class="trend-row"><span class="trend-icon">🎮</span><span><b>#gaming</b><small>Игры и игровые миры</small></span><button data-topic="gaming">↗</button></div><div class="trend-row"><span class="trend-icon">🎵</span><span><b>#music</b><small>Музыка и новые релизы</small></span><button data-topic="music">↗</button></div><div class="trend-row"><span class="trend-icon">🎬</span><span><b>#movies</b><small>Фильмы и сериалы</small></span><button data-topic="movies">↗</button></div></section>
+      <section class="side-card network-card"><div class="side-card-title">КАК УСТРОЕН FANBLOG</div><div class="network-feature"><span>✳</span><div><b>Данные распределены</b><p>Gun синхронизирует доступные узлам записи через relay и mesh.</p></div></div><div class="network-feature"><span>◷</span><div><b>Автоистечение</b><p>Публикации и реакции скрываются после 24 часов.</p></div></div><div class="network-feature"><span>⌁</span><div><b>Сначала локально</b><p>Браузер хранит посещённые данные в IndexedDB.</p></div></div><p class="fine-print">P2P не гарантирует доступность копий или полного удаления на устройствах, которые были офлайн.</p></section>
+    </aside>
+  </div>
+
+  <nav class="mobile-nav"><button class="mobile-nav-btn active" data-feed="following"><span>⌂</span><small>Лента</small></button><button class="mobile-nav-btn" data-feed="explore"><span>⌕</span><small>Обзор</small></button><button class="mobile-nav-btn compose-mobile" id="mobileCompose"><span>＋</span><small>Пост</small></button><button class="mobile-nav-btn" id="mobileProfile"><span>◉</span><small>Профиль</small></button></nav>
+
+  <div class="modal-backdrop" id="authModal" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="authTitle"><button class="modal-close" data-close="authModal">×</button><div class="modal-brand">Fan<span>Blog</span></div><div class="kicker">YOUR FAN IDENTITY</div><h2 id="authTitle">С возвращением</h2><p class="modal-copy">Войди в аккаунт или создай новую криптографическую идентичность.</p><div class="auth-tabs"><button class="auth-tab active" data-auth-mode="login">Вход</button><button class="auth-tab" data-auth-mode="register">Регистрация</button></div><form id="authForm"><label for="authAlias">Никнейм</label><input id="authAlias" minlength="3" maxlength="24" autocomplete="username" placeholder="fan_user" required><label for="authPassword">Пароль</label><input id="authPassword" type="password" minlength="8" autocomplete="current-password" placeholder="Минимум 8 символов" required><p class="hint" id="authHint">Используй никнейм и пароль, с которыми регистрировался.</p><button class="primary-btn full" id="authSubmit" type="submit">Войти</button></form><p class="security-note">Не теряй пароль: централизованного восстановления аккаунта нет.</p></section></div>
+
+  <div class="modal-backdrop" id="gifModal" hidden><section class="modal gif-modal" role="dialog" aria-modal="true" aria-labelledby="gifTitle"><button class="modal-close" data-close="gifModal">×</button><div class="kicker">MEDIA LIBRARY</div><h2 id="gifTitle">Найти GIF</h2><div class="gif-search"><input id="gifQuery" placeholder="Например, celebration"><button class="primary-btn" id="gifSearch">Найти</button></div><p class="hint" id="gifHint">Добавь свой Tenor API-ключ в CONFIG в app.js. Или вставь прямую ссылку на GIF.</p><div class="gif-grid" id="gifResults"></div><div class="gif-url"><input id="gifUrl" type="url" placeholder="https://...gif"><button class="secondary-btn" id="gifAttach">Добавить URL</button></div></section></div>
+
+  <div class="modal-backdrop" id="profileModal" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle"><button class="modal-close" data-close="profileModal">×</button><div class="kicker">YOUR PROFILE</div><h2 id="profileModalTitle">Профиль</h2><form id="profileForm"><label for="displayName">Имя</label><input id="displayName" maxlength="32" placeholder="Как тебя показывать"><label for="bio">О себе</label><textarea id="bio" rows="3" maxlength="120" placeholder="Пара слов о себе"></textarea><div class="public-key"><span>Публичный ключ</span><code id="publicKey">—</code><button type="button" class="secondary-btn" id="copyKey">Копировать</button></div><button class="primary-btn full" type="submit">Сохранить</button></form><button class="secondary-btn full logout-btn" id="logoutBtn">Выйти</button></section></div>
+  <div class="toast-area" id="toastArea" aria-live="polite"></div>
+</body>
+</html>
